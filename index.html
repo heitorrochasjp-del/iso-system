@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema ISO - Chamada Escolar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ISO Centro Educacional</p>
+        <h1>Sistema de chamada</h1>
+      </div>
+      <div class="status-pill" id="connectionStatus">Modo local</div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="sidebar" aria-label="Menu principal">
+        <button class="nav-button active" data-screen="menu" type="button">
+          <span aria-hidden="true">⌂</span>
+          Início
+        </button>
+        <button class="nav-button" data-screen="turmas" type="button">
+          <span aria-hidden="true">＋</span>
+          Cadastrar turma
+        </button>
+        <button class="nav-button" data-screen="chamada" type="button">
+          <span aria-hidden="true">✓</span>
+          Nova chamada
+        </button>
+        <button class="nav-button" data-screen="relatorios" type="button">
+          <span aria-hidden="true">▦</span>
+          Relatório geral
+        </button>
+      </nav>
+
+      <section class="content">
+        <section class="screen active" id="screen-menu" aria-labelledby="menuTitle">
+          <div class="page-heading">
+            <p class="eyebrow">Menu principal</p>
+            <h2 id="menuTitle">Escolha uma ação</h2>
+          </div>
+
+          <div class="action-grid">
+            <button class="action-card" data-screen="turmas" type="button">
+              <span class="action-icon" aria-hidden="true">＋</span>
+              <strong>Cadastrar turma</strong>
+              <small>Crie uma turma e adicione os alunos.</small>
+            </button>
+            <button class="action-card" data-screen="chamada" type="button">
+              <span class="action-icon" aria-hidden="true">✓</span>
+              <strong>Nova chamada</strong>
+              <small>Marque presentes e faltas por data.</small>
+            </button>
+            <button class="action-card" data-screen="relatorios" type="button">
+              <span class="action-icon" aria-hidden="true">▦</span>
+              <strong>Relatório geral</strong>
+              <small>Baixe um resumo mensal de todas as turmas.</small>
+            </button>
+          </div>
+
+          <div class="summary-row" id="dashboardSummary">
+            <div>
+              <span class="metric" id="metricTurmas">0</span>
+              <span>turmas</span>
+            </div>
+            <div>
+              <span class="metric" id="metricAlunos">0</span>
+              <span>alunos</span>
+            </div>
+            <div>
+              <span class="metric" id="metricChamadas">0</span>
+              <span>chamadas salvas</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-turmas" aria-labelledby="turmasTitle">
+          <div class="page-heading">
+            <p class="eyebrow">Cadastro</p>
+            <h2 id="turmasTitle">Cadastrar turma</h2>
+          </div>
+
+          <form class="form-panel" id="classForm">
+            <label>
+              Nome da turma
+              <input id="className" name="className" autocomplete="off" placeholder="Ex: Tiger 1" required />
+            </label>
+
+            <div class="inline-fields">
+              <label>
+                Adicionar aluno
+                <input id="studentName" autocomplete="off" placeholder="Nome completo" />
+              </label>
+              <button class="secondary-button" id="addStudentButton" type="button">Adicionar</button>
+            </div>
+
+            <div class="list-panel">
+              <div class="list-header">
+                <strong>Alunos adicionados</strong>
+                <span id="studentCounter">0 alunos</span>
+              </div>
+              <ul class="student-list" id="newClassStudents"></ul>
+              <p class="empty-state" id="emptyStudentList">Nenhum aluno adicionado ainda.</p>
+            </div>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Salvar turma</button>
+              <button class="ghost-button" id="clearClassForm" type="button">Limpar</button>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="list-header">
+              <strong>Turmas salvas</strong>
+              <span id="savedClassCounter">0 turmas</span>
+            </div>
+            <div id="savedClasses" class="saved-classes"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-chamada" aria-labelledby="chamadaTitle">
+          <div class="page-heading">
+            <p class="eyebrow">Frequência</p>
+            <h2 id="chamadaTitle">Chamada do dia</h2>
+          </div>
+
+          <form class="form-panel" id="attendanceForm">
+            <div class="field-grid">
+              <label>
+                Data
+                <input id="attendanceDate" type="date" required />
+              </label>
+              <label>
+                Turma
+                <select id="attendanceClass" required>
+                  <option value="">Selecione uma turma</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Observação
+              <textarea id="attendanceNotes" rows="3" placeholder="Opcional"></textarea>
+            </label>
+
+            <div class="summary-row compact">
+              <div>
+                <span class="metric" id="presentCount">0</span>
+                <span>presentes</span>
+              </div>
+              <div>
+                <span class="metric" id="absentCount">0</span>
+                <span>faltas</span>
+              </div>
+              <div>
+                <span class="metric" id="pendingCount">0</span>
+                <span>pendentes</span>
+              </div>
+            </div>
+
+            <div class="attendance-list" id="attendanceList"></div>
+            <p class="empty-state" id="emptyAttendanceList">Selecione uma turma para carregar os alunos.</p>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Salvar chamada</button>
+              <button class="secondary-button" id="downloadAttendance" type="button">Baixar .txt</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="screen" id="screen-relatorios" aria-labelledby="relatoriosTitle">
+          <div class="page-heading">
+            <p class="eyebrow">Relatórios</p>
+            <h2 id="relatoriosTitle">Relatório geral</h2>
+          </div>
+
+          <form class="form-panel" id="reportForm">
+            <div class="field-grid">
+              <label>
+                Mês
+                <select id="reportMonth" required></select>
+              </label>
+              <label>
+                Ano
+                <input id="reportYear" type="number" min="2020" max="2100" required />
+              </label>
+            </div>
+
+            <label>
+              Falta excessiva a partir de
+              <input id="absenceLimit" type="number" min="1" value="3" required />
+            </label>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Gerar relatório</button>
+              <button class="secondary-button" id="previewReport" type="button">Prévia</button>
+              <button class="ghost-button" id="clearReport" type="button">Apagar relatório</button>
+            </div>
+          </form>
+
+          <pre class="report-preview" id="reportPreview">A prévia do relatório aparecerá aqui.</pre>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
